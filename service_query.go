@@ -1,6 +1,10 @@
 package gapbuf
 
-import "strings"
+import (
+	"strings"
+
+	"github.com/LYH2263/go-gapbuf/internal/clone"
+)
 
 func (e *Engine) Has(id string) bool {
 	_, err := e.Get(id)
@@ -16,7 +20,12 @@ func (e *Engine) FindPrefix(prefix string) []*Record {
 			continue
 		}
 		r := e.items[id]
-		out = append(out, r)
+		out = append(out, &Record{
+			ID:      r.ID,
+			Payload: clone.Bytes(r.Payload),
+			Meta:    clone.StringMap(r.Meta),
+			At:      r.At,
+		})
 	}
 	return out
 }
